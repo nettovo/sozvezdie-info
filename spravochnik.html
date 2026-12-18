@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#111116" name="theme-color"/>
+<title>Справочник — Эфемерность</title>
+<style>
+
+:root{
+  --bg:#0b0b10;--panel:#14141c;--panel2:#191923;--text:#e9e7ee;
+  --muted:#aaa6b5;--line:#34313f;--silver:#c9c4d5;--accent:#a99dbf;
+  --max:980px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#292337 0%,transparent 48%),var(--bg);color:var(--text);font:16px/1.72 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#d4c9e8;text-decoration:none}
+a:hover{text-decoration:underline}
+header{padding:64px 20px 38px;text-align:center;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.04em;font-size:clamp(2.2rem,7vw,4.2rem);margin:12px 0 4px}
+.tagline{color:var(--muted);font-family:Georgia,serif;font-style:italic;font-size:1.05rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--max);margin:auto;padding:10px 18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav a{padding:8px 14px;border:1px solid transparent;border-radius:999px;color:var(--muted);font-size:.92rem}
+nav a:hover{border-color:var(--line);color:var(--text);text-decoration:none;background:var(--panel)}
+main{max-width:var(--max);margin:34px auto 80px;padding:0 18px}
+.intro{background:linear-gradient(135deg,#191722,#111118);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:26px;color:var(--muted)}
+section{margin:28px 0 42px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.8rem;color:var(--silver);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h3{font-size:1.08rem;font-weight:650;color:#e5dfed;margin:24px 0 8px}
+.rule{padding:14px 18px;margin:10px 0;background:var(--panel);border:1px solid #292733;border-radius:12px}
+.rule p{margin:0}
+.rule .penalty{margin-top:8px;color:#c3bdce;font-size:.94rem}
+.rule strong{color:#f0edf5}
+ul{padding-left:22px}
+li{margin:5px 0}
+.note{color:var(--muted);font-size:.94rem}
+.divider{height:1px;background:var(--line);margin:38px 0}
+footer{text-align:center;border-top:1px solid var(--line);padding:30px 18px 42px;color:var(--muted);font-family:Georgia,serif}
+footer .mark{color:var(--accent);font-size:1.2rem}
+@media(max-width:600px){
+ header{padding:46px 18px 28px}
+ main{margin-top:22px}
+ .rule{padding:13px 14px}
+ .intro{padding:18px}
+ nav a{padding:7px 10px;font-size:.84rem}
+}
+@media print{
+ body{background:#fff;color:#111;font-size:11pt}
+ header,nav{background:#fff;color:#111}
+ .intro,.rule{background:#fff;border:1px solid #ccc}
+ h1,h2,h3,.rule strong{color:#111}
+ .tagline,.note,.rule .penalty,footer{color:#444}
+ nav{position:static}
+}
+
+.doc-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 28px}
+.doc-nav a{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--silver)}
+.doc-nav a.current{background:#282333;border-color:#655a78;color:#fff}
+
+/* Эфемерность — мягкая звёздная атмосфера и раскрывающиеся разделы */
+body{position:relative;overflow-x:hidden;background:
+ radial-gradient(ellipse at 50% -12%,rgba(104,88,135,.30),transparent 46%),
+ radial-gradient(circle at 8% 32%,rgba(185,174,211,.07) 0 1px,transparent 2px),
+ radial-gradient(circle at 84% 58%,rgba(185,174,211,.08) 0 1px,transparent 2px),
+ radial-gradient(ellipse at 90% 8%,rgba(75,67,103,.13),transparent 32%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.24;background-image:radial-gradient(#d8d0e7 0.65px,transparent .8px);background-size:47px 47px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+header{position:relative;overflow:hidden;padding:66px 20px 42px;border-bottom:1px solid rgba(201,196,213,.2);background:linear-gradient(180deg,rgba(26,23,37,.48),rgba(11,11,16,0))}
+header:before,header:after{content:"✧";position:absolute;color:rgba(207,197,225,.42);font-size:1.25rem;top:30%;left:14%;text-shadow:0 0 18px rgba(192,174,226,.7)}
+header:after{content:"✦";left:auto;right:15%;top:54%;font-size:.85rem}
+.eyebrow{letter-spacing:.28em;color:#b9accd}
+h1{text-shadow:0 0 28px rgba(166,145,203,.22)}
+.tagline{letter-spacing:.035em}
+.header-ornament{margin:13px auto 0;color:#a99dbf;font-size:.88rem;letter-spacing:.28em;opacity:.8}
+main{margin-top:30px}
+.intro{position:relative;background:linear-gradient(125deg,rgba(32,29,43,.92),rgba(17,17,24,.92));border-color:rgba(177,164,203,.22);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.intro:before{content:"✧";color:#b6a8ce;margin-right:10px}
+.doc-nav a{transition:background .28s ease,border-color .28s ease,transform .28s ease}
+.doc-nav a:hover{transform:translateY(-2px);border-color:#746788}
+.accordion{margin:12px 0;border:1px solid rgba(174,163,195,.2);border-radius:15px;overflow:hidden;background:linear-gradient(120deg,rgba(25,24,34,.97),rgba(17,17,24,.97));box-shadow:0 8px 22px rgba(0,0,0,.10);transition:border-color .3s ease,box-shadow .3s ease}
+.accordion[open]{border-color:rgba(176,160,207,.48);box-shadow:0 12px 28px rgba(0,0,0,.18),0 0 22px rgba(130,108,165,.07)}
+.accordion-title{list-style:none;display:flex;align-items:center;gap:14px;min-height:66px;padding:15px 19px;cursor:pointer;color:#e7e1ef;font-family:Georgia,"Times New Roman",serif;font-size:1.14rem;letter-spacing:.015em;user-select:none;transition:background .3s ease,color .3s ease}
+.accordion-title::-webkit-details-marker{display:none}
+.accordion-title:hover{background:rgba(139,122,169,.09);color:#fff}
+.section-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(185,171,211,.3);border-radius:50%;color:#c8bbdd;background:rgba(153,132,185,.08);font-family:system-ui;font-size:1rem;text-shadow:0 0 12px rgba(192,174,226,.4)}
+.section-label{flex:1}
+.section-arrow{color:#b9accd;font-family:system-ui;font-size:1.25rem;transition:transform .38s cubic-bezier(.2,.7,.2,1);transform-origin:center}
+.accordion[open] .section-arrow{transform:rotate(180deg)}
+ .accordion-panel{display:block;height:0;overflow:hidden;opacity:0;transition:height .72s cubic-bezier(.22,.75,.22,1),opacity .48s ease;will-change:height}
+.accordion[open] .accordion-panel{opacity:1}
+.accordion-inner{min-height:0;padding:0 16px 16px}
+.accordion-inner h3{margin-top:16px}
+.accordion-inner .rule:first-child{margin-top:4px}
+footer .mark{text-shadow:0 0 16px rgba(184,164,216,.55)}
+@media(max-width:600px){.accordion-title{min-height:60px;padding:13px 14px;font-size:1.04rem;gap:11px}.section-mark{width:31px;height:31px;flex-basis:31px}.accordion-inner{padding:0 10px 12px}header:before{left:7%}header:after{right:8%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.accordion-panel,.section-arrow,.doc-nav a,.accordion{transition:none!important}}
+@media print{.accordion{break-inside:avoid}.accordion-panel{display:block;opacity:1;grid-template-rows:1fr}.accordion-inner{overflow:visible;padding:0 16px 16px}.section-arrow{display:none}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="eyebrow">Сообщество</div>
+<h1>Эфемерность</h1>
+<div class="tagline">Красота всего мимолётного</div><div aria-hidden="true" class="header-ornament">✧ ･ﾟ: * ･ﾟ✦</div>
+</header>
+<main>
+<div aria-label="Переход между документами" class="doc-nav">
+<a href="pravila-chata.html">Правила чата</a>
+<a aria-current="page" class="current" href="spravochnik.html">Справочник</a>
+</div>
+<div class="intro intro-ornament">Права участников, работа администрации и порядок обращений.</div>
+<section id="handbook">
+<h2>Эфемерность | Справочник участника</h2>
+<p class="note">Дополнительные сведения о правах участников, работе администрации и порядке рассмотрения обращений.</p>
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">⚖</span><span class="section-label">1. Меры модерации</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><ul>
+<li><strong>Замечание</strong> — напоминание о правилах без фиксации предупреждения.</li>
+<li><strong>Предупреждение (варн)</strong> — фиксируемое уведомление о нарушении.</li>
+<li><strong>Мут</strong> — временное ограничение общения.</li>
+<li><strong>Бан</strong> — временное или постоянное исключение из сообщества.</li>
+<li><strong>Другие меры</strong> — удаление материалов, отключение микрофона или требование изменить профиль.</li>
+</ul><p>Мера должна соответствовать тяжести нарушения. Администрация учитывает обстоятельства, последствия, повторность и поведение участника.</p></div></div></div></details>
+
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">✦</span><span class="section-label">2. Права участников</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><p>Каждый участник имеет право:</p><ul>
+<li>свободно общаться, выражать мнение и не соглашаться с другими;</li>
+<li>рассчитывать на уважительное отношение;</li>
+<li>получить объяснение причины наказания;</li>
+<li>сообщить о нарушении или подать жалобу;</li>
+<li>оспорить решение администрации;</li>
+<li>рассчитывать на конфиденциальность личных обращений.</li>
+</ul><p class="note">Несогласие с администрацией и критика её личного мнения сами по себе не являются нарушениями.</p></div></div></div></details>
+
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">♜</span><span class="section-label">3. Обязанности администрации</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><p>Администрация обязана:</p><ul>
+<li>принимать решения на основании фактов, а не личных симпатий;</li>
+<li>учитывать объяснения участников и имеющиеся доказательства;</li>
+<li>применять соразмерные меры;</li>
+<li>по запросу объяснять причины решений;</li>
+<li>сохранять доказательства на время рассмотрения обращений;</li>
+<li>соблюдать конфиденциальность;</li>
+<li>передавать жалобы на собственные действия другому уполномоченному администратору;</li>
+<li>исправлять ошибочные решения.</li>
+</ul><p>Жалобы на руководство также должны рассматриваться объективно другим уполномоченным лицом, если это возможно.</p></div></div></div></details>
+
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">✉</span><span class="section-label">4. Как подать апелляцию</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><p>Апелляция подаётся администрации в личных сообщениях <strong>в течение 24 часов после применения наказания</strong>.</p><p>Укажите:</p><ol>
+<li>Какое решение вы оспариваете.</li>
+<li>Что произошло и при каких обстоятельствах.</li>
+<li>Почему считаете наказание ошибочным или несоразмерным.</li>
+<li>Приложите доступные доказательства.</li>
+</ol><p>Апелляция рассматривается в течение 24 часов. Если требуется больше времени, администрация сообщает причину задержки и предполагаемый срок ответа.</p><p>Подача апелляции не отменяет и не приостанавливает наказание автоматически. Если решение признано ошибочным или чрезмерным, оно может быть изменено или отменено.</p></div></div></div></details>
+
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">⚑</span><span class="section-label">5. Жалобы на администрацию</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><p>Жалобы на действия модератора или администратора направляются руководству сообщества в личных сообщениях.</p><p>Если жалоба касается руководителя, её может рассмотреть другой уполномоченный администратор. Лицо, на действия которого подана жалоба, не должно единолично принимать окончательное решение.</p></div></div></div></details>
+
+<details class="accordion"><summary class="accordion-title"><span class="section-mark">⌁</span><span class="section-label">6. Личные данные и доказательства</span><span aria-hidden="true" class="section-arrow">⌄</span></summary><div class="accordion-panel"><div class="accordion-inner"><div class="rule"><p>Не публикуйте в общем чате чужие персональные данные, личную переписку и материалы обращений.</p><p>Доказательства нарушений передавайте администрации лично и только в объёме, необходимом для проверки.</p></div><div class="intro">Основной документ: «Эфемерность | Правила сообщества». Справочник дополняет правила, но не заменяет их. Если положения расходятся, приоритет имеет основной документ.</div></div></div></details>
+
+
+</section>
+</main>
+<footer><div class="mark">✦</div>Эфемерность<br/><span class="note">Красота всего мимолётного</span></footer>
+<script>
+// Плавное открытие и закрытие разделов.
+document.querySelectorAll('.accordion').forEach((item)=>{
+  const summary=item.querySelector('summary');
+  const panel=item.querySelector('.accordion-panel');
+  let animationId=0;
+  let finishHandler=null;
+
+  summary.addEventListener('click',(event)=>{
+    event.preventDefault();
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const id=++animationId;
+    if(finishHandler){
+      panel.removeEventListener('transitionend',finishHandler);
+      finishHandler=null;
+    }
+
+    const startHeight=panel.getBoundingClientRect().height;
+    panel.style.transition='none';
+    panel.style.height=startHeight+'px';
+    panel.style.opacity=item.open?'1':'0';
+    panel.offsetHeight;
+
+    if(!item.open){
+      item.open=true;
+      panel.style.height='0px';
+      panel.style.opacity='0';
+      panel.offsetHeight;
+      if(reduceMotion){
+        panel.style.height='auto';
+        panel.style.opacity='1';
+        return;
+      }
+      panel.style.transition='height .82s cubic-bezier(.22,.75,.22,1), opacity .58s ease';
+      requestAnimationFrame(()=>{
+        if(id!==animationId)return;
+        panel.style.height=panel.scrollHeight+'px';
+        panel.style.opacity='1';
+      });
+      finishHandler=(e)=>{
+        if(e.propertyName!=='height'||id!==animationId)return;
+        panel.style.height='auto';
+        panel.removeEventListener('transitionend',finishHandler);
+        finishHandler=null;
+      };
+      panel.addEventListener('transitionend',finishHandler);
+    }else{
+      if(reduceMotion){
+        item.open=false;
+        panel.style.height='0px';
+        panel.style.opacity='0';
+        return;
+      }
+      panel.style.transition='height .82s cubic-bezier(.22,.75,.2,1), opacity .58s ease';
+      requestAnimationFrame(()=>{
+        if(id!==animationId)return;
+        panel.style.height='0px';
+        panel.style.opacity='0';
+      });
+      finishHandler=(e)=>{
+        if(e.propertyName!=='height'||id!==animationId)return;
+        item.open=false;
+        panel.style.height='0px';
+        panel.style.opacity='0';
+        panel.removeEventListener('transitionend',finishHandler);
+        finishHandler=null;
+      };
+      panel.addEventListener('transitionend',finishHandler);
+    }
+  });
+});
+</script></body>
+</html>
